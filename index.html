@@ -152,10 +152,13 @@
                 <a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-label-caps" href="#ritual-section">Ritual</a>
                 <a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-label-caps" href="#process-section">Process</a>
             </div>
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2">
                 <button class="p-2 hover:text-copper-accent transition-all duration-300 relative" onclick="toggleCartDrawer()">
                     <span class="material-symbols-outlined text-[24px]">shopping_bag</span>
                     <span id="cart-badge" class="absolute -top-1 -right-1 bg-copper-accent text-white font-label-caps text-[9px] w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+                </button>
+                <button class="p-2 hover:text-copper-accent transition-all duration-300 md:hidden" onclick="toggleMobileMenu()">
+                    <span class="material-symbols-outlined text-[24px]">menu</span>
                 </button>
             </div>
         </div>
@@ -467,6 +470,30 @@
     </button>
 
     <!-- ================= DRAWERS & MODALS ================= -->
+
+    <!-- Mobile Menu Drawer Panel -->
+    <div id="mobile-menu" class="fixed inset-y-0 left-0 w-full max-w-[280px] bg-charcoal-deep border-r border-warm-gray/20 z-50 transform -translate-x-full transition-transform duration-500 shadow-2xl flex flex-col justify-between md:hidden">
+        <div>
+            <div class="p-6 border-b border-warm-gray/10 flex justify-between items-center bg-obsidian-black">
+                <div class="font-display-lg text-[22px] tracking-tighter text-primary">CREATIONS</div>
+                <button onclick="toggleMobileMenu()" class="p-2 text-on-surface-variant hover:text-white transition-colors duration-300">
+                    <span class="material-symbols-outlined text-[24px]">close</span>
+                </button>
+            </div>
+            <div class="flex flex-col p-6 gap-6">
+                <a onclick="toggleMobileMenu(); scrollToTop();" class="text-primary font-label-caps text-sm border-b border-copper-accent/30 pb-2 block cursor-pointer">Home</a>
+                <a onclick="toggleMobileMenu(); scrollToSection('collection-section');" class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-sm border-b border-warm-gray/10 pb-2 block cursor-pointer">Shop</a>
+                <a onclick="toggleMobileMenu(); scrollToSection('ritual-section');" class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-sm border-b border-warm-gray/10 pb-2 block cursor-pointer">Ritual</a>
+                <a onclick="toggleMobileMenu(); scrollToSection('process-section');" class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-sm border-b border-warm-gray/10 pb-2 block cursor-pointer">Process</a>
+            </div>
+        </div>
+        <div class="p-6 bg-obsidian-black border-t border-warm-gray/10 flex flex-col gap-3">
+            <button onclick="toggleMobileMenu(); toggleSommelierChat();" class="w-full border border-primary hover:bg-primary hover:text-on-primary text-primary py-3 rounded text-xs font-semibold font-button transition-all flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-[16px]">restaurant_menu</span>
+                SOMMELIER CONSULT
+            </button>
+        </div>
+    </div>
 
     <!-- Shopping Bag Drawer Panel -->
     <div id="cart-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-charcoal-deep border-l border-warm-gray/20 z-50 transform translate-x-full transition-transform duration-500 shadow-2xl flex flex-col">
@@ -825,6 +852,24 @@
         }
         function scrollToCollection() {
             document.getElementById('collection-section').scrollIntoView({ behavior: 'smooth' });
+        }
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('body-overlay');
+            const isOpen = menu.classList.contains('translate-x-0');
+
+            closeAllDrawers();
+            if (!isOpen) {
+                menu.classList.remove('-translate-x-full');
+                menu.classList.add('translate-x-0');
+                overlay.classList.remove('pointer-events-none', 'opacity-0');
+            }
         }
 
         // ================= 1. INTERACTIVE STEAM CANVAS ANIMATION =================
@@ -1276,6 +1321,9 @@
             
             document.getElementById('checkout-drawer').classList.add('translate-x-full');
             document.getElementById('checkout-drawer').classList.remove('translate-x-0');
+            
+            document.getElementById('mobile-menu').classList.add('-translate-x-full');
+            document.getElementById('mobile-menu').classList.remove('translate-x-0');
             
             document.getElementById('body-overlay').classList.add('pointer-events-none', 'opacity-0');
         }
