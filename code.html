@@ -147,10 +147,10 @@
         <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-unit">
             <div class="font-display-lg text-headline-md tracking-tighter text-primary cursor-pointer select-none" onclick="scrollToTop()">COFFEE CREATIONS</div>
             <div class="hidden md:flex gap-8">
-                <a class="text-primary border-b border-copper-accent pb-1 font-label-caps text-label-caps" href="#">Home</a>
-                <a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-label-caps" href="#collection-section">Shop</a>
-                <a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-label-caps" href="#ritual-section">Ritual</a>
-                <a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-label-caps" href="#process-section">Process</a>
+                <a class="text-primary border-b border-copper-accent pb-1 font-label-caps text-label-caps" href="index.html">Home</a>
+                <a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-label-caps" href="shop.html">Shop</a>
+                <a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-label-caps" href="index.html#ritual-section">Ritual</a>
+                <a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-label-caps" href="index.html#process-section">Process</a>
             </div>
             <div class="flex items-center gap-2">
                 <button class="p-2 hover:text-copper-accent transition-all duration-300 relative" onclick="toggleCartDrawer()">
@@ -481,10 +481,10 @@
                 </button>
             </div>
             <div class="flex flex-col p-6 gap-6">
-                <a onclick="toggleMobileMenu(); scrollToTop();" class="text-primary font-label-caps text-sm border-b border-copper-accent/30 pb-2 block cursor-pointer">Home</a>
-                <a onclick="toggleMobileMenu(); scrollToSection('collection-section');" class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-sm border-b border-warm-gray/10 pb-2 block cursor-pointer">Shop</a>
-                <a onclick="toggleMobileMenu(); scrollToSection('ritual-section');" class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-sm border-b border-warm-gray/10 pb-2 block cursor-pointer">Ritual</a>
-                <a onclick="toggleMobileMenu(); scrollToSection('process-section');" class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-sm border-b border-warm-gray/10 pb-2 block cursor-pointer">Process</a>
+                <a href="index.html" class="text-primary font-label-caps text-sm border-b border-copper-accent/30 pb-2 block cursor-pointer">Home</a>
+                <a href="shop.html" class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-sm border-b border-warm-gray/10 pb-2 block cursor-pointer">Shop</a>
+                <a href="index.html#ritual-section" class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-sm border-b border-warm-gray/10 pb-2 block cursor-pointer">Ritual</a>
+                <a href="index.html#process-section" class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-label-caps text-sm border-b border-warm-gray/10 pb-2 block cursor-pointer">Process</a>
             </div>
         </div>
         <div class="p-6 bg-obsidian-black border-t border-warm-gray/10 flex flex-col gap-3">
@@ -838,6 +838,7 @@
 
         // ================= SYSTEM INITIALIZATION =================
         window.addEventListener('DOMContentLoaded', () => {
+            cart = JSON.parse(localStorage.getItem('coffee_cart')) || [];
             initSteamCanvas();
             initBackgroundCanvas();
             init3dTilt();
@@ -1389,6 +1390,7 @@
         }
 
         function renderCart() {
+            localStorage.setItem('coffee_cart', JSON.stringify(cart));
             const container = document.getElementById('cart-items');
             const badge = document.getElementById('cart-badge');
             const drawerCount = document.getElementById('cart-drawer-count');
