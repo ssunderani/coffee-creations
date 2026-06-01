@@ -381,24 +381,24 @@
             <div class="space-y-2 border-b border-warm-gray/10 pb-4">
                 <div class="flex justify-between text-sm">
                     <span class="text-on-surface-variant">Subtotal</span>
-                    <span id="cart-subtotal" class="text-white font-medium">₹0</span>
+                    <span id="cart-subtotal" class="text-white font-medium">$0</span>
                 </div>
                 <div id="discount-row" class="flex justify-between text-sm text-emerald-400 hidden">
                     <span>Discount (10%)</span>
-                    <span id="cart-discount">-₹0</span>
+                    <span id="cart-discount">-$0</span>
                 </div>
                 <div class="flex justify-between text-sm">
                     <span class="text-on-surface-variant">Delivery</span>
-                    <span id="cart-shipping" class="text-white font-medium">₹0</span>
+                    <span id="cart-shipping" class="text-white font-medium">$0</span>
                 </div>
                 <div class="flex justify-between text-sm">
                     <span class="text-on-surface-variant">Estimated GST (5%)</span>
-                    <span id="cart-tax" class="text-white font-medium">₹0</span>
+                    <span id="cart-tax" class="text-white font-medium">$0</span>
                 </div>
             </div>
             <div class="flex justify-between items-center py-2">
                 <span class="font-headline-md text-primary text-[18px]">Total</span>
-                <span id="cart-total" class="font-display-lg text-[22px] text-white">₹0</span>
+                <span id="cart-total" class="font-display-lg text-[22px] text-white">$0</span>
             </div>
             <button onclick="openCheckoutDrawer()" class="w-full bg-primary hover:bg-copper-accent text-on-primary hover:text-white py-4 font-button text-sm tracking-wider transition-all duration-300 rounded shadow-lg flex items-center justify-center gap-2">
                 PROCEED TO CHECKOUT <span class="material-symbols-outlined text-[18px]">chevron_right</span>
@@ -462,11 +462,11 @@
             <div class="p-4 bg-obsidian-black border border-warm-gray/10 rounded space-y-2 mt-8">
                 <div class="flex justify-between text-xs text-on-surface-variant">
                     <span>Summary Subtotal</span>
-                    <span id="checkout-subtotal">₹0</span>
+                    <span id="checkout-subtotal">$0</span>
                 </div>
                 <div class="flex justify-between text-sm text-white font-semibold">
                     <span>Grand Total Charged</span>
-                    <span id="checkout-total">₹0</span>
+                    <span id="checkout-total">$0</span>
                 </div>
             </div>
 
@@ -498,7 +498,7 @@
                 </div>
                 <div class="flex justify-between text-xs border-t border-warm-gray/10 pt-3">
                     <span class="text-on-surface-variant">Amount Charged</span>
-                    <span id="receipt-total" class="text-white font-semibold">₹0</span>
+                    <span id="receipt-total" class="text-white font-semibold">$0</span>
                 </div>
             </div>
             <button onclick="finishCheckout()" class="w-full bg-primary hover:bg-copper-accent text-on-primary hover:text-white py-3.5 font-button text-xs tracking-widest transition-all rounded shadow-lg">
@@ -888,7 +888,7 @@
                     <div class="flex-1 min-w-0">
                         <h4 class="font-headline-md text-sm text-white truncate">${item.title}</h4>
                         <p class="text-[10px] text-primary font-label-caps uppercase tracking-wider mt-0.5">${item.grind}</p>
-                        <span class="text-xs text-on-surface-variant/80 block mt-2">₹${item.price} each</span>
+                        <span class="text-xs text-on-surface-variant/80 block mt-2">$${item.price} each</span>
                     </div>
                     <div class="flex flex-col items-end gap-3">
                         <button onclick="removeCartItem('${item.id}', '${item.grind}')" class="text-on-surface-variant hover:text-rose-400 transition-colors">
@@ -909,7 +909,7 @@
             if (appliedPromo === 'COFFEE10') {
                 discount = Math.floor(subtotal * 0.10);
                 document.getElementById('discount-row').classList.remove('hidden');
-                document.getElementById('cart-discount').textContent = `-₹${discount}`;
+                document.getElementById('cart-discount').textContent = `-$${discount}`;
             } else {
                 document.getElementById('discount-row').classList.add('hidden');
             }
@@ -918,10 +918,10 @@
             const tax = Math.floor((subtotal - discount) * 0.05);
             const total = (subtotal - discount) + shipping + tax;
 
-            document.getElementById('cart-subtotal').textContent = `₹${subtotal}`;
-            document.getElementById('cart-shipping').textContent = shipping === 0 ? 'FREE' : `₹${shipping}`;
-            document.getElementById('cart-tax').textContent = `₹${tax}`;
-            document.getElementById('cart-total').textContent = `₹${total}`;
+            document.getElementById('cart-subtotal').textContent = `$${subtotal}`;
+            document.getElementById('cart-shipping').textContent = shipping === 0 ? 'FREE' : `$${shipping}`;
+            document.getElementById('cart-tax').textContent = `$${tax}`;
+            document.getElementById('cart-total').textContent = `$${total}`;
         }
 
         // ================= CHECKOUT Drawer Workflow =================
