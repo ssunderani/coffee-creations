@@ -1,10 +1,15 @@
 {
   "functions": {
-    "Dynamic-version/api/*.php": { "runtime": "vercel-php@0.7.0" },
-    "Dynamic-version/*.php": { "runtime": "vercel-php@0.7.0" }
+    "api/Dynamic-version/api/*.php": { "runtime": "vercel-php@0.7.0" },
+    "api/Dynamic-version/*.php": { "runtime": "vercel-php@0.7.0" }
   },
   "routes": [
-    { "src": "/Dynamic-version/api/(.*)", "dest": "/Dynamic-version/api/$1.php" },
-    { "src": "/Dynamic-version/(.*)", "dest": "/Dynamic-version/$1.php" }
+    { "src": "/Dynamic-version/api/(.*)", "dest": "/api/Dynamic-version/api/$1" },
+    { "src": "/Dynamic-version/index.php", "dest": "/api/Dynamic-version/index.php" },
+    { "src": "/Dynamic-version/shop.php", "dest": "/api/Dynamic-version/shop.php" },
+    { "src": "/Dynamic-version/contact.php", "dest": "/api/Dynamic-version/contact.php" },
+    { "src": "/Dynamic-version/admin.php", "dest": "/api/Dynamic-version/admin.php" },
+    { "src": "/Dynamic-version/", "dest": "/api/Dynamic-version/index.php" },
+    { "src": "/Dynamic-version", "dest": "/api/Dynamic-version/index.php" }
   ]
 }
