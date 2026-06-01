@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "Dynamic-version/api/*.php": { "runtime": "vercel-php@0.7.0" },
+    "Dynamic-version/*.php": { "runtime": "vercel-php@0.7.0" }
+  },
+  "routes": [
+    { "src": "/Dynamic-version/api/(.*)", "dest": "/Dynamic-version/api/$1.php" },
+    { "src": "/Dynamic-version/(.*)", "dest": "/Dynamic-version/$1.php" }
+  ]
+}
